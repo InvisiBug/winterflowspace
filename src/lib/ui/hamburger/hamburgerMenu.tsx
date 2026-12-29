@@ -63,6 +63,10 @@ const HamburgerMenu: FC<Props> = ({ isHamburgerMenuOpen, gymIds }) => {
           </SearchContainer>
 
           <Links>
+            <LinkItem>
+              <GymName onClick={() => click({ name: "Heely Gym Group", id: "test" })}>Heely Gym Group </GymName>
+            </LinkItem>
+
             {filteredGyms ? (
               filteredGyms.map((gym) => {
                 return (
