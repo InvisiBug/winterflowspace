@@ -4,23 +4,39 @@ const env = import.meta.env;
 const API_BASE_URL = env.VITE_API ?? "";
 
 export const getBookings = async (selectedGym: UserGymSelection) => {
-  if (!selectedGym) return null;
+  if (selectedGym.id === "test") {
+    const response = await fetch(`${API_BASE_URL}/get-gym-group`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        gymId: selectedGym.id,
+      }),
+      cache: "no-store",
+    });
 
-  const response = await fetch(`${API_BASE_URL}/get-bookings`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      gymId: selectedGym.id,
-    }),
-    cache: "no-store",
-  });
+    const { bookings }: GetBookingResponse = await response.json();
+    return bookings;
+  } else {
+    if (!selectedGym) return null;
 
-  // Stupid status comes back from the api call, deferencing the bookings so that its dropped
-  const { bookings }: GetBookingResponse = await response.json();
+    const response = await fetch(`${API_BASE_URL}/get-bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        gymId: selectedGym.id,
+      }),
+      cache: "no-store",
+    });
 
-  return bookings;
+    // Stupid "status" comes back from the api call, deferencing the bookings so that its dropped
+    const { bookings }: GetBookingResponse = await response.json();
+
+    return bookings;
+  }
 };
 
 export const getAllGyms = async () => {
